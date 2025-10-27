@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>My Lua Game</title>
+  <!-- Lua in the browser -->
+  <script src="https://unpkg.com/fengari-web/dist/fengari-web.js"></script>
+</head>
+<body>
+  <h1>My Lua Game</h1>
+
+  <button onclick="runLua()">Click Me!</button>
+
+  <script type="application/lua" id="lua-script">
+    function OnButtonClick()
+      print("Hello from Lua! You clicked the button!")
+    end
+  </script>
+
+  <script>
+    function runLua() {
+      fengari.load(document.getElementById("lua-script").textContent)();
+      OnButtonClick();
+    }
+  </script>
+
+  <p>Open F12 → Console to see Lua output.</p>
+</body>
+</html>
